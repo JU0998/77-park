@@ -5,6 +5,7 @@
 // segue conectado por baixo, e o mundo roda no relógio da reprodução, com as animações aceleradas
 // (world/playback.ts). Pular para outro ponto (arrastar, picos, trocar de dia) recomeça o mundo: todos já
 // aparecem no lugar, sem andar até a mesa.
+import { demoReplay } from '../net/demo-replay';
 import { dayKey, dayStart, shiftDay } from '../../../shared/timeline';
 import { BUCKET_MS, fetchTimelineDay, fetchTimelineDays, TimelineReplay, type TimelineDayInfo } from '../net/timeline';
 import type { WorldPlayback } from '../world/api';
@@ -237,6 +238,14 @@ export class TimelapsePlayer implements UiComponent {
     this.abort?.abort();
     const abort = (this.abort = new AbortController());
     try {
+      if (this.ctx.store.mock) {
+        const replay = demoReplay();
+        const { day, from, to } = replay;
+        this.days = [{ day, from, to, bytes: 0 }];
+        this.cache.set(day, replay);
+        await this.loadDay(day, true);
+        return;
+      }
       const r = await fetchTimelineDays(abort.signal);
       if (!this.open || abort.signal.aborted) return;
       this.days = r.days;

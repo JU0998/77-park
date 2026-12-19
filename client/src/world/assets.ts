@@ -39,13 +39,17 @@ interface Manifest {
   brand?: { signage?: ManifestFile; mark?: ManifestFile };
 }
 
+// Only the standalone build embeds the manifest, with data URLs instead of paths.
+declare const OFFLINE_ART: Manifest | undefined;
+const bundled = typeof OFFLINE_ART !== 'undefined' ? OFFLINE_ART : undefined;
+
 function loadImage(file: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => resolve(img.naturalWidth > 0 ? img : null);
     img.onerror = () => resolve(null);
-    img.src = `/assets/${file.replace(/^\/+/, '')}`;
+    img.src = bundled ? file : `/assets/${file.replace(/^\/+/, '')}`;
   });
 }
 
@@ -57,9 +61,12 @@ function validFile(f: unknown): f is ManifestFile {
 
 export async function loadWorldAssets(signal?: AbortSignal): Promise<WorldAssets | null> {
   try {
-    const res = await fetch('/assets/manifest.json', { signal, cache: 'no-cache' });
-    if (!res.ok || !(res.headers.get('content-type') ?? '').includes('json')) return null;
-    const m = (await res.json()) as Manifest;
+    let m = bundled;
+    if (!m) {
+      const res = await fetch('/assets/manifest.json', { signal, cache: 'no-cache' });
+      if (!res.ok || !(res.headers.get('content-type') ?? '').includes('json')) return null;
+      m = (await res.json()) as Manifest;
+    }
     const wallArt: WallArtAsset[] = [];
     const list = Array.isArray(m.wallArt) ? m.wallArt : [];
     const imgs = await Promise.all(list.map((a) => (validFile(a) ? loadImage(a.file) : Promise.resolve(null))));

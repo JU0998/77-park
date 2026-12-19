@@ -181,7 +181,7 @@ export class SettingsPopover implements UiComponent {
     this.soundGroup = new SoundSettingsGroup(ctx, sound);
     // Notificações com o Habblaud fechado (Web Push): a seção se esconde sozinha sem PushManager ou sem /api/push.
     this.pushGroup = new PushSettingsGroup(ctx);
-    void this.pushGroup.load();
+    if (!ctx.store.mock) void this.pushGroup.load();
 
     // Nomes dos idiomas sempre na própria língua, para quem não entende o idioma atual achar o seu.
     this.language = segmented<LanguageChoice>(

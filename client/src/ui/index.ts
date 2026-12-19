@@ -487,7 +487,6 @@ export function createUI(root: HTMLElement, store: OfficeStore, world: WorldApi,
         break;
       case 'l':
       case 'L':
-        if (store.mock) break;
         e.preventDefault();
         ctx.toggleTimelapse();
         break;

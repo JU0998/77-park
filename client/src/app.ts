@@ -23,8 +23,9 @@ export function start(): void {
     tr('Escritório virtual em pixel art que mostra, em tempo real, o que seus agentes do Hermes Agent, do Claude Code e do Codex estão fazendo.'),
   );
 
-  const params = new URLSearchParams(location.search);
-  const store = new OfficeStore({ mock: params.has('mock') });
+  const offline = import.meta.env.MODE === 'offline-demo';
+  const params = new URLSearchParams(offline ? '' : location.search);
+  const store = new OfficeStore(offline ? { mock: true, search: '?sessions=6' } : { mock: params.has('mock') });
   const worldCanvas = document.getElementById('world') as HTMLCanvasElement;
   const uiRoot = document.getElementById('ui') as HTMLElement;
   const world = createWorld(worldCanvas, store);

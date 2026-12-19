@@ -560,7 +560,7 @@ export class OfficeStore {
   private startMock(): void {
     if (this.mockTimer) return;
     this.setConnection('mock');
-    const sim = new DemoSimulator(mockOptionsFrom(this.search));
+    const sim = new DemoSimulator({ ...mockOptionsFrom(this.search), ...(import.meta.env.MODE === 'offline-demo' ? { idPrefix: 'demo:' } : {}) });
     this.mockSim = sim;
     this.applySnapshot(sim.snapshot());
     this.mockTimer = setInterval(() => {
