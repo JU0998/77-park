@@ -1,0 +1,13 @@
+name: habblaud_hermes
+description: Sends Hermes Agent session events to the local Habblaud office (POST /api/hermes/events)
+provides_hooks:
+  - on_session_start
+  - pre_tool_call
+  - pre_approval_request
+  - on_human_input_request
+  - post_approval_response
+  - on_human_input_resolved
+  - on_session_end
+  - on_session_finalize
+  - subagent_start
+  - subagent_stop

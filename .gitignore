@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+docker-compose.override.yml
+scripts/assets/.cache/
+
+# Configurações locais do Claude Code e caches de geração
+.claude/
+.hermes/
+.habblaud*/
+.env.*
+*.sqlite*
+*.db*
+*.jsonl
+*.pem
+*.key
+__pycache__/
+*.pyc
+coverage/
+TODO.md
+MEMORY.md
+USER.md
