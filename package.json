@@ -17,6 +17,7 @@
     "dev": "tsx watch --clear-screen=false --exclude \"./client/**\" server/index.ts --dev",
     "dev:client": "vite --config vite.config.ts",
     "demo": "npm run dev -- --demo",
+    "build:tour": "node scripts/build-tour.mjs",
     "demo:timeline": "tsx scripts/demo-timeline.ts",
     "shots:world": "node scripts/world-shots.mjs",
     "build": "npm run build:client && npm run build:server",

@@ -4,7 +4,7 @@
 
 **这是 [JU0998](https://github.com/JU0998) 基于 [Márcio Junior 的 Habblaud v1.0.11](https://github.com/marmottajr/habblaud/tree/v1.0.11) 二次开发与优化的独立社区项目**。我们沿用上游像素渲染、办公楼模拟和多数据源框架，新增 Hermes 原生接入、简体中文界面和一组为智能体设计的空间。不是上游或 Nous Research 的官方版本。
 
-[快速部署](#快速部署) · [接入 Hermes](#接入-hermes) · [定制房间](#定制房间) · [隐私边界](#隐私边界)
+**[在线体验 77园区 →](https://ju0998.github.io/77-park/)** · [快速部署](#快速部署) · [接入 Hermes](#接入-hermes) · [定制房间](#定制房间) · [隐私边界](#隐私边界)
 
 ![像素游乐场、智造车间、配音棚与仿生实验室](docs/studios.png)
 
@@ -38,7 +38,11 @@ npm run build
 
 ### 先看演示
 
-在 Bash 里运行下方命令，打开 **http://localhost:4747**。不需要模型密钥。`Ctrl+C` 停止。
+**在线版**：打开 [77园区 Demo](https://ju0998.github.io/77-park/)，点击房间或按 ← → 切换八个主题办公室、会议室和睡眠舱。角色、任务与对话均为虚构，在浏览器内模拟，无需安装、登录或提供密钥。此页面不连接真实智能体。
+
+想自行托管这个体验页？在 `npm ci` 后运行 `npm run build:tour`，将生成的 `dist/pages/index.html`、`LICENSE` 和 `.nojekyll` 放到静态站点根目录即可。不要上传本地数据或配置。
+
+**本地版**：在 Bash 里运行下方命令，打开 **http://localhost:4747**。不需要模型密钥。`Ctrl+C` 停止。
 
 ```bash
 HABBLAUD_LANG=zh HABBLAUD_WORLD=0 HABBLAUD_UPDATE_CHECK=0 HABBLAUD_TERMINAL=0 \
